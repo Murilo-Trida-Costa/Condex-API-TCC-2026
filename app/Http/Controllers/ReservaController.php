@@ -266,20 +266,25 @@ public function indexSindico(Request $request)
 
         //Filtra as resercas apertir das datas
         $reservasFiltradas = Reserva::where('data_reserva', $data)
-            ->where("status_reserva", 'confimada')->get();
+            ->where("status_reserva", 'confirmada')->get();
 
         //Filtrando as reservas não pendentes
         $reservasFiltradasPendentes = Reserva::where('data_reserva', $data)
             ->where("status_reserva", 'pendente')->get();
 
+         //Filtrando as reservas canceladas
+        $reservasFiltradasCanceladas = Reserva::where('data_reserva', $data)
+            ->where("status_reserva", 'cancelada')->get();
+
         //Retorna um json de sucesso
         return $this->responseJson(
-            'Reserva cancelada com sucesso.', //menssagem
+            'Obtendo tododas as reservas do dia selecionado', //menssagem
             200, //status
             //Dados
             [
                 "reservas" => ReservaResource::collection($reservasFiltradas),
-                "reservas_pendentes" => ReservaResource::collection($reservasFiltradasPendentes)
+                "reservas_pendentes" => ReservaResource::collection($reservasFiltradasPendentes),
+                "reservas_canceladas" => ReservaResource::collection($reservasFiltradasCanceladas)
             ]
         );
     }
