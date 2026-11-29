@@ -312,33 +312,6 @@ Todas as rotas, exceto login e redefinição de senha, exigem o header `Authoriz
 
 ---
 
-## 🗄️ Modelagem de Dados
-
-O banco de dados relacional foi modelado com foco em **integridade dos registros históricos** e no vínculo claro entre pessoas, unidades e ocorrências. As principais entidades são:
-
-```mermaid
-erDiagram
-    UNIDADE ||--o{ MORADOR : "abriga"
-    SINDICO ||--o{ COMUNICADO : "publica"
-    COMUNICADO ||--o{ ENVIO : "enviado para"
-    MORADOR ||--o{ ENVIO : "recebe / responde"
-    MORADOR ||--o{ RESERVA : "solicita"
-    ESPACO ||--o{ RESERVA : "reservado"
-    MORADOR ||--o{ VISITA : "pré-registra"
-    VISITANTE ||--o{ VISITA : "realiza"
-    PORTEIRO ||--o{ VISITA : "registra entrada/saída"
-    MORADOR ||--o{ ENCOMENDA : "recebe"
-    PORTEIRO ||--o{ ENCOMENDA : "registra / entrega"
-    MORADOR ||--o{ RECLAMACAO : "envia"
-    SINDICO ||--o{ RECLAMACAO : "responde"
-```
-
-**Principais tabelas:** `users`, `sindicos`, `porteiros`, `moradors`, `unidades`, `visitantes`, `visitas`, `encomendas`, `espacos` (áreas comuns), `comunicados`, `envios`, `reservas`, `regras`, `laudos` e `reclamacoes`, além das tabelas de suporte do Laravel (`cache`, `jobs`, `personal_access_tokens`).
-
-> 📐 A modelagem foi documentada com **DER lógico no BR Modelo**, diagramas de casos de uso no **Visual Paradigm** e dicionário de dados no **Microsoft Excel**.
-
----
-
 ## 🎯 Objetivos
 
 ### Objetivo Geral
